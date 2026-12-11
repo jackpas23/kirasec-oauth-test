@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><title>plaid</title>
+<script src="https://cdn.plaid.com/link/v2/stable/link-initialize.js"></script></head>
+<body><pre id="o">init</pre>
+<script>
+var t=new URLSearchParams(location.search).get('token');
+document.getElementById('o').textContent='token='+t;
+var h=Plaid.create({token:t,
+ onSuccess:function(pt,md){document.getElementById('o').textContent='SUCCESS '+JSON.stringify({public_token:pt,metadata:md});},
+ onExit:function(e,md){document.getElementById('o').textContent='EXIT '+JSON.stringify({err:e,md:md});},
+ onEvent:function(ev,md){console.log('EV',ev,JSON.stringify(md));}});
+h.open();
+</script></body></html>
