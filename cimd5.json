@@ -1,0 +1,9 @@
+{
+  "client_id": "https://github.com/jackpas23/kirasec-oauth-test/raw/main/cimd5.json",
+  "client_name": "kirasec-redirect-probe",
+  "redirect_uris": ["https://jackpas23.github.io/kirasec-oauth-test/cb.html"],
+  "grant_types": ["authorization_code", "refresh_token"],
+  "response_types": ["code"],
+  "token_endpoint_auth_method": "none",
+  "scope": "read::mcp_portfolio"
+}
